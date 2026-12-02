@@ -15,7 +15,7 @@ gh extension install Emil-02/gh-spruce
 | Tool | What it checks | Stack | Install |
 |---|---|---|---|
 | [jaga](https://github.com/Emil-02/jaga) | Secrets, personal data, and repo health before deploy, in one report | Go · CLI · GitHub Action · MCP | `brew install emil-02/tap/jaga` |
-| [leakboy](https://github.com/Emil-02/leakboy) | A deployed app from the outside: open Supabase RLS, Firebase rules, secrets in bundles and source maps, exposed `.env`/`.git` | TypeScript · CLI · GitHub Action | [From source](https://github.com/Emil-02/leakboy#install--use) or `uses: Emil-02/leakboy@v0.1.0` |
+| [leakboy](https://github.com/Emil-02/leakboy) | A deployed app from the outside: open Supabase RLS, Firebase rules, secrets in bundles and source maps, exposed `.env`/`.git` | TypeScript · CLI · GitHub Action · [Web](https://leakboy-web-et8r.vercel.app) | [From source](https://github.com/Emil-02/leakboy#install--use) or `uses: Emil-02/leakboy@v0.1.0` |
 | [envboy](https://github.com/Emil-02/envboy) | Every `.env` file across your repos: encrypted backup, restore, leak checks, pre-commit guard | Go · CLI · TUI | `brew install emil-02/tap/envboy` |
 | [sensor](https://github.com/Emil-02/sensor) | Indonesian personal data (NIK, KK, NPWP, phone, bank account, KTP photos) in text, logs, and images | Go · CLI · library · [Web](https://emil-02.github.io/sensor/) | `brew install emil-02/tap/sensor` |
 | [gh-spruce](https://github.com/Emil-02/gh-spruce) | The health of every repo you own, with fixes as pull requests | Go · gh extension · [Web](https://gh-spruce.vercel.app) | `gh extension install Emil-02/gh-spruce` |
