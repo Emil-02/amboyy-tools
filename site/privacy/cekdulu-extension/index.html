@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Kebijakan Privasi — CekDulu Extension</title>
+	<meta name="description" content="Kebijakan privasi ekstensi browser CekDulu." />
+	<link rel="canonical" href="https://emil-02.github.io/amboyy-tools/privacy/cekdulu-extension/" />
+	<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+	<link rel="stylesheet" href="../../style.css" />
+</head>
+<body>
+	<header class="top">
+		<a class="brand" href="../../"><span>amboyy</span>-tools<i></i></a>
+		<nav aria-label="Main"><a href="../../#cekdulu">CekDulu</a></nav>
+	</header>
+
+	<main>
+		<article class="doc">
+			<h1>Kebijakan Privasi — CekDulu Extension</h1>
+			<p class="meta">Terakhir diperbarui: 21 November 2026</p>
+
+			<h2>Ringkasan</h2>
+			<p>CekDulu Extension tidak mengumpulkan, menjual, atau membagikan data pribadi. Tidak ada analitik dan tidak ada telemetri.</p>
+
+			<h2>Data yang diproses</h2>
+			<ol>
+				<li><strong>Preferensi lokal.</strong> Alamat API, opsi pemeriksaan otomatis, dan opsi penanda tautan disimpan di <code>chrome.storage.sync</code>. Data ini tersinkron lewat akun browser milikmu, bukan lewat server kami.</li>
+				<li><strong>Nilai yang kamu periksa.</strong> Saat kamu menekan "Cek", ekstensi mengirim satu nilai (tautan, nomor HP, atau nomor rekening beserta nama bank) ke alamat API CekDulu yang kamu konfigurasi. Permintaan dilakukan dari service worker ekstensi. Kami tidak menerima salinan permintaan itu.</li>
+				<li><strong>Tautan di halaman.</strong> Content script membaca <code>href</code> tautan di halaman untuk menjalankan heuristik lokal (mis. shortener, punycode, domain mirip bank). Hasilnya hanya ditampilkan di browsermu dan <strong>tidak dikirim</strong> ke mana pun.</li>
+			</ol>
+
+			<h2>Data yang tidak diambil</h2>
+			<ul>
+				<li>Tidak ada riwayat penjelajahan yang dikirim ke pihak ketiga.</li>
+				<li>Tidak ada isi halaman, cookie, atau kredensial yang dibaca.</li>
+				<li>Tidak ada pengenal iklan atau sidik jari browser.</li>
+			</ul>
+
+			<h2>Pihak ketiga</h2>
+			<p>Satu-satunya koneksi jaringan adalah ke API CekDulu yang kamu tentukan sendiri. Kebijakan privasi server tersebut berlaku untuk data yang kamu kirim ke sana.</p>
+
+			<h2>Kontrol pengguna</h2>
+			<ul>
+				<li>Matikan "Periksa otomatis" agar popup tidak memanggil API tanpa aksi.</li>
+				<li>Matikan "Tandai tautan mencurigakan" untuk menghentikan pemindaian lokal.</li>
+				<li>Hapus ekstensi untuk menghapus preferensi yang tersimpan.</li>
+			</ul>
+
+			<h2>Kontak</h2>
+			<p>Buka issue di <a href="https://github.com/Emil-02/cekdulu/issues">github.com/Emil-02/cekdulu/issues</a>.</p>
+		</article>
+	</main>
+</body>
+</html>
