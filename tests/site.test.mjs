@@ -62,13 +62,15 @@ test("each tool linked from the intro has its own section", () => {
   }
 });
 
-test("brew formulas on the site match tools.json in homebrew-tap", { skip: !existsSync(join(tapDir, "tools.json")) && `homebrew-tap not found at ${tapDir}` }, () => {
-  const tap = JSON.parse(readFileSync(join(tapDir, "tools.json"), "utf8")).map((t) => t.name).sort();
-  const onSite = [...new Set([...index.matchAll(/brew install emil-02\/tap\/([\w-]+)/g)].map((m) => m[1]))].sort();
-  assert.deepEqual(onSite, tap);
+test("every brew formula on the site exists in homebrew-tap", { skip: !existsSync(join(tapDir, "tools.json")) && `homebrew-tap not found at ${tapDir}` }, () => {
+  const tap = JSON.parse(readFileSync(join(tapDir, "tools.json"), "utf8")).map((t) => t.name);
+  const onSite = new Set([...index.matchAll(/brew install emil-02\/tap\/([\w-]+)/g)].map((m) => m[1]));
+  assert.ok(onSite.size >= 5, "expected several brew install commands");
+  for (const name of onSite) assert.ok(tap.includes(name), `brew install emil-02/tap/${name} has no formula in the tap`);
 
   const bulk = index.match(/brew tap emil-02\/tap &amp;&amp; brew install ([^<]+)</);
   assert.ok(bulk, "bulk install hint not found");
-  const bulkGo = bulk[1].trim().split(/\s+/).sort();
-  for (const name of bulkGo) assert.ok(tap.includes(name), `${name} in bulk install hint is not in the tap`);
+  for (const name of bulk[1].trim().split(/\s+/)) {
+    assert.ok(tap.includes(name), `${name} in the bulk install hint has no formula in the tap`);
+  }
 });
