@@ -41,4 +41,6 @@ All Go tools also install with `go install` and ship prebuilt binaries for macOS
 
 This repository holds the landing page ([`site/`](site)) only. Code, issues, and releases live in each tool's repository. Homebrew formulae live in [Emil-02/homebrew-tap](https://github.com/Emil-02/homebrew-tap).
 
+`node --test tests/` checks that local links and anchors resolve, that every copy button copies the command it shows, and that the `brew install` commands match the tap's `tools.json` (set `TAP_DIR` if the tap is not cloned next to this repo).
+
 Built by [Emil Rahmat (Amboyy)](https://github.com/Emil-02). [MIT](LICENSE).
