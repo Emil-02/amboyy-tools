@@ -17,7 +17,8 @@ const htmlFiles = (function walk(dir) {
   });
 })(site);
 
-const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+// &amp; terakhir, agar "&amp;lt;" menjadi "&lt;" (teks), bukan "<".
+const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 const index = readFileSync(join(site, "index.html"), "utf8");
 
